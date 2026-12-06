@@ -343,6 +343,12 @@
     font-size:.82rem;font-weight:700;padding:7px 14px;border-radius:999px;
     display:flex;align-items:center;gap:6px;white-space:nowrap;
   }
+  .map-visual{height:240px;}
+  .map-frame{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;}
+  .map-overlay{position:absolute;inset:0;z-index:2;}
+  .map-overlay:focus-visible{outline:3px solid var(--red);outline-offset:-3px;}
+  .map-visual .pin-badge{z-index:3;pointer-events:none;}
+  .map-actions{display:flex;gap:12px;flex-wrap:wrap;}
   .map-info{padding:20px 22px 22px;}
   .map-info h4{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem;margin-bottom:6px;}
   .map-info p{margin:0 0 16px;color:var(--ink-soft);font-size:.92rem;}
@@ -723,20 +729,25 @@
         </div>
       </div>
       <div class="map-card">
-        <a class="map-visual" href="https://www.google.com/maps/dir/?api=1&destination=Rua+Iwagiro+Toyama%2C+626%2C+S%C3%A3o+Carlos%2C+SP" target="_blank" rel="noopener" aria-label="Abrir rota até a Dragão Lanches no Google Maps">
+        <div class="map-visual">
           <div class="pin-wrap">
-            <svg viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M20 2C10.6 2 3 9.6 3 19c0 12.7 17 27 17 27s17-14.3 17-27C37 9.6 29.4 2 20 2z" fill="#C1442D" stroke="#2A2118" stroke-width="2"/>
               <circle cx="20" cy="19" r="7" fill="#FBF7EC" stroke="#2A2118" stroke-width="2"/>
             </svg>
             <span class="pin-dot"></span>
           </div>
-          <span class="pin-badge">📍 Rua Iwagiro Toyama, 626</span>
-        </a>
+          <iframe class="map-frame" title="Mapa com a localização da Dragão Lanches" src="https://maps.google.com/maps?q=Rua+Iwagiro+Toyama,+626,+S%C3%A3o+Carlos,+SP&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+          <a class="map-overlay" href="https://www.google.com/maps/dir/?api=1&destination=Rua+Iwagiro+Toyama%2C+626%2C+S%C3%A3o+Carlos%2C+SP" target="_blank" rel="noopener" aria-label="Abrir rota até a Dragão Lanches no Google Maps"></a>
+          <span class="pin-badge">📍 Toque no mapa para abrir a rota</span>
+        </div>
         <div class="map-info">
           <h4>Como chegar</h4>
-          <p>Jardim Paulistano, São Carlos — SP. Toque no mapa ou no botão abaixo para traçar a rota.</p>
-          <a class="cta-btn" href="https://www.google.com/maps/dir/?api=1&destination=Rua+Iwagiro+Toyama%2C+626%2C+S%C3%A3o+Carlos%2C+SP" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          <p>Rua Iwagiro Toyama, 626 — Jardim Paulistano, São Carlos/SP. Toque no mapa ou escolha o aplicativo para traçar a rota.</p>
+          <div class="map-actions">
+            <a class="cta-btn" href="https://www.google.com/maps/dir/?api=1&destination=Rua+Iwagiro+Toyama%2C+626%2C+S%C3%A3o+Carlos%2C+SP" target="_blank" rel="noopener">Abrir no Google Maps</a>
+            <a class="cta-ghost" href="https://waze.com/ul?q=Rua%20Iwagiro%20Toyama%2C%20626%2C%20S%C3%A3o%20Carlos%2C%20SP&navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
+          </div>
         </div>
       </div>
     </div>
