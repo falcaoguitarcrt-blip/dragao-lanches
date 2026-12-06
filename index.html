@@ -404,6 +404,25 @@
     .menu-count{text-align:left;}
     .menu-search-wrap{max-width:none;}
   }
+  .notice{background:var(--yellow);color:var(--ink);border-bottom:1px solid var(--ink);text-align:center;padding:10px 24px;font-weight:700;font-size:.92rem;}
+  .print-btn{margin-top:16px;padding:8px 16px;font-size:.85rem;}
+  .print-head{display:none;}
+  @media print{
+    @page{size:A4;margin:14mm;}
+    body{background:#fff;color:#000;padding:0!important;font-size:12px;}
+    .notice,.skip-link,header,.checker,.hero,.about,.menu-tools,.tabs,.print-btn,.local,footer,.mobile-call-bar,.modal-overlay,#menuEmpty{display:none!important;}
+    .cardapio{padding:0;background:#fff;border:0;}
+    .section-head{margin-bottom:8px;}
+    .section-head p,.section-head h2{display:none;}
+    .print-head{display:block;text-align:center;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #000;}
+    .print-head h1{font-size:1.9rem;margin:0;}
+    .print-head p{display:block!important;margin:2px 0 0;font-size:.9rem;}
+    .menu-panel,.menu-panel.active,.cardapio.searching .menu-panel:not(.no-match){display:block!important;animation:none;margin-bottom:10px;}
+    .menu-panel::before{content:attr(data-title);display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.15rem;margin:12px 0 4px;border-bottom:1px solid #000;break-after:avoid;}
+    .menu-item{break-inside:avoid;padding:5px 0;}
+    .menu-item .ingredients{font-size:.72rem;}
+    .menu-note{margin-top:10px;border-color:#999;background:#fff;}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
@@ -416,6 +435,7 @@
 <body>
 <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
+<div class="notice" id="siteNotice" role="status" hidden></div>
 <header>
   <div class="headbar">
     <div class="brand">
@@ -473,8 +493,14 @@
 <section class="cardapio" id="cardapio">
   <div class="wrap">
     <div class="section-head">
+      <div class="print-head">
+        <h1>Dragão Lanches — Cardápio</h1>
+        <p>Pedidos para retirada: (16) 3361-6327 · Rua Iwagiro Toyama, 626 — Jardim Paulistano, São Carlos/SP</p>
+        <p id="printDate"></p>
+      </div>
       <h2>Cardápio</h2>
             <p>Escolha uma categoria. Todos os lanches podem levar guarnições extras — veja as opções no fim da lista.</p>
+      <button class="cta-ghost print-btn" id="printMenu" type="button">Imprimir ou baixar em PDF</button>
     </div>
     <div class="menu-tools" aria-label="Ferramentas do cardápio">
       <div>
@@ -744,6 +770,14 @@
 </div>
 
 <script>
+  // AVISOS DE FERIADO / HORÁRIO ESPECIAL — edite aqui.
+  // de/ate: datas no formato AAAA-MM-DD (horário de São Paulo, inclusive).
+  // fechado: true também troca o status "Aberto agora" por "Fechado" nesses dias.
+  // Exemplo:
+  //   { de: '2026-12-24', ate: '2026-12-25', texto: 'Natal: fechados nos dias 24 e 25/12.', fechado: true },
+  const AVISOS = [
+  ];
+
   const toggle = document.getElementById('menuToggle');
   const nav = document.getElementById('mainnav');
   toggle.addEventListener('click', () => {
@@ -905,13 +939,25 @@
     const status = document.getElementById('openStatus');
     if (!status) return;
     const parts = {};
-    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
       .formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; });
     const day = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[parts.weekday];
     const minutes = Number(parts.hour) * 60 + Number(parts.minute);
+    const today = parts.year + '-' + parts.month + '-' + parts.day;
+    const aviso = AVISOS.find(a => today >= a.de && today <= a.ate);
+    const notice = document.getElementById('siteNotice');
+    notice.hidden = !aviso;
+    if (aviso) notice.textContent = aviso.texto;
     const isOpen = day >= 1 && day <= 6 && minutes >= 16 * 60 && minutes <= 23 * 60 + 40;
     const title = status.querySelector('strong');
     const detail = status.querySelector('small');
+    if (aviso && aviso.fechado) {
+      status.classList.remove('open');
+      status.classList.add('closed');
+      title.textContent = 'Fechado hoje';
+      detail.textContent = aviso.texto;
+      return;
+    }
     status.classList.toggle('open', isOpen);
     status.classList.toggle('closed', !isOpen);
     if (isOpen) {
@@ -922,6 +968,14 @@
     title.textContent = day === 0 ? 'Fechado hoje' : 'Fechado no momento';
     detail.textContent = day === 0 || (day === 6 && minutes > 23 * 60 + 40) ? 'Abrimos segunda-feira às 16h.' : minutes < 16 * 60 ? 'Abrimos hoje às 16h.' : 'Abrimos amanhã às 16h.';
   }
+  const printBtn = document.getElementById('printMenu');
+  if (printBtn) printBtn.addEventListener('click', () => window.print());
+  window.addEventListener('beforeprint', () => {
+    menuSearch.value = '';
+    filterActiveMenu();
+    document.getElementById('printDate').textContent = 'Preços de ' + new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ' — sujeitos a alteração sem aviso prévio.';
+  });
+  window.addEventListener('afterprint', filterActiveMenu);
   updateOpenStatus();
   setInterval(updateOpenStatus, 60000);
 </script>
