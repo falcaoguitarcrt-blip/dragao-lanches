@@ -129,7 +129,7 @@
 
   /* HERO */
   .hero{
-    padding:64px 0 56px;
+    padding:64px 24px 56px;
     display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
   }
   .eyebrow-badge{
@@ -185,7 +185,7 @@
     font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.5rem;
     padding:16px;border-radius:10px;border:1px solid var(--ink);margin-bottom:16px;
   }
-  .modal-phone small{display:block;font-family:'Work Sans',sans-serif;font-weight:500;font-size:.75rem;opacity:.85;margin-top:2px;}
+  .modal-phone small{display:block;font-family:'Work Sans',sans-serif;font-weight:500;font-size:.85rem;opacity:.85;margin-top:2px;}
   .copy-phone-btn{
     display:flex;align-items:center;justify-content:center;gap:6px;
     width:100%;background:none;border:1px dashed var(--line);border-radius:8px;
@@ -224,7 +224,7 @@
   .hero-art .tag small{display:block;font-family:'Work Sans',sans-serif;font-weight:500;color:#C7CBD6;font-size:.85rem;margin-top:2px;}
 
   /* ABOUT STRIP */
-  .about{padding:8px 0 56px;}
+  .about{padding:8px 24px 56px;}
   .about-grid{
     display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
   }
@@ -265,7 +265,7 @@
   }
   .menu-copy{min-width:0;}
   .menu-item .name{display:block;font-weight:600;font-size:.97rem;}
-  .menu-item .ingredients{display:block;color:var(--ink-soft);font-size:.78rem;line-height:1.35;margin-top:3px;}
+  .menu-item .ingredients{display:block;color:var(--ink-soft);font-size:.85rem;line-height:1.35;margin-top:3px;}
   .menu-item .dots{border-bottom:1px dotted var(--ink-soft);opacity:.5;transform:translateY(12px);}
   .menu-item .price{font-weight:700;color:var(--red-dark);font-size:.95rem;white-space:nowrap;}
   .menu-subhead{
@@ -284,9 +284,9 @@
   .menu-search-wrap{position:relative;max-width:520px;}
   .menu-search-wrap svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--ink-soft);pointer-events:none;}
   .menu-search-wrap input{width:100%;border:1px solid var(--ink);border-radius:999px;background:var(--cream);color:var(--ink);padding:12px 16px 12px 42px;font:500 .92rem 'Work Sans',sans-serif;}
-  .menu-search-wrap input::placeholder{color:#7A6F60;}
+  .menu-search-wrap input::placeholder{color:#6B6050;}
   .menu-search-wrap input:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
-  .menu-search-help{margin:7px 0 0;color:var(--ink-soft);font-size:.78rem;}
+  .menu-search-help{margin:7px 0 0;color:var(--ink-soft);font-size:.85rem;}
   .menu-count{margin:0;color:var(--ink-soft);font-size:.85rem;text-align:right;white-space:nowrap;}
   .menu-empty{margin:18px 0 0;padding:14px 16px;border:1px dashed var(--red);border-radius:8px;background:#F1E3D6;color:var(--red-dark);font-size:.9rem;}
   .hours-status{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:.86rem;}
@@ -294,7 +294,7 @@
   .hours-status.open .status-dot{background:#3C8C50;box-shadow:0 0 0 3px rgba(60,140,80,.18);}
   .hours-status.closed .status-dot{background:var(--red);box-shadow:0 0 0 3px rgba(193,68,45,.16);}
   .hours-status strong{font-size:.86rem;}
-  .hours-status small{display:block;color:var(--ink-soft);font-size:.78rem;margin-top:1px;}
+  .hours-status small{display:block;color:var(--ink-soft);font-size:.85rem;margin-top:1px;}
 
   /* LOCALIZACAO */
   .local{padding:64px 0;}
@@ -370,7 +370,7 @@
   }
 
   @media (max-width:860px){
-    nav.mainnav{position:fixed;inset:64px 0 auto 0;background:var(--cream);
+    nav.mainnav{position:fixed;inset:var(--header-h,64px) 0 auto 0;background:var(--cream);
       flex-direction:column;align-items:flex-start;gap:0;padding:8px 24px 20px;
       border-bottom:1px solid var(--ink);display:none;}
     nav.mainnav.open{display:flex;}
@@ -405,7 +405,7 @@
     .menu-search-wrap{max-width:none;}
   }
   .notice{background:var(--yellow);color:var(--ink);border-bottom:1px solid var(--ink);text-align:center;padding:10px 24px;font-weight:700;font-size:.92rem;}
-  .print-btn{margin-top:16px;padding:8px 16px;font-size:.85rem;}
+  .print-btn{margin-top:16px;padding:10px 18px;font-size:.88rem;}
   .print-head{display:none;}
   @media print{
     @page{size:A4;margin:14mm;}
@@ -422,6 +422,31 @@
     .menu-item{break-inside:avoid;padding:5px 0;}
     .menu-item .ingredients{font-size:.72rem;}
     .menu-note{margin-top:10px;border-color:#999;background:#fff;}
+  }
+  @media (max-width:860px){
+    .hero{padding-bottom:40px;}
+    .hero-art{padding:12px;max-width:200px;}
+    .hero-art img{max-width:120px;}
+    .hero-art .tag{display:none;}
+    .hero{padding-top:24px;gap:24px;}
+    .hero h1{font-size:2.1rem;}
+    .menu-toggle{min-width:44px;min-height:44px;}
+    .cta-btn,.cta-ghost{min-height:44px;}
+    .footer-link,.foot-links a{display:inline-flex;align-items:center;min-height:44px;}
+    .modal-close{min-width:44px;min-height:44px;}
+    .copy-phone-btn{min-height:44px;}
+    .copy-inline-btn{min-width:44px;min-height:44px;}
+    .info-row a[href^="tel"]{display:inline-flex;align-items:center;min-height:44px;}
+    .menu-item .ingredients,.menu-search-help{font-size:.9rem;}
+    .copyline{font-size:.875rem;}
+    .tabs{
+      flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+      position:sticky;top:var(--header-h,69px);z-index:40;
+      background:var(--paper);margin:0 -24px 20px;padding:10px 24px;
+      border-bottom:1px solid var(--line);
+    }
+    .tabs::-webkit-scrollbar{display:none;}
+    .tab-btn{flex:none;min-height:44px;padding:10px 18px;white-space:nowrap;}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
@@ -500,7 +525,6 @@
       </div>
       <h2>Cardápio</h2>
             <p>Escolha uma categoria. Todos os lanches podem levar guarnições extras — veja as opções no fim da lista.</p>
-      <button class="cta-ghost print-btn" id="printMenu" type="button">Imprimir ou baixar em PDF</button>
     </div>
     <div class="menu-tools" aria-label="Ferramentas do cardápio">
       <div>
@@ -509,7 +533,7 @@
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           <input id="menuSearch" type="search" placeholder="Ex.: bacon, frango ou cheddar" autocomplete="off" aria-describedby="menuSearchHelp">
         </div>
-        <p class="menu-search-help" id="menuSearchHelp">Digite um ingrediente ou nome para procurar em todas as categorias do cardápio.</p>
+        <p class="menu-search-help" id="menuSearchHelp">Procura em todas as categorias.</p>
       </div>
       <p class="menu-count" id="menuCount" role="status" aria-live="polite">3 opções nesta categoria</p>
     </div>
@@ -652,6 +676,7 @@
 
     <p class="menu-empty" id="menuEmpty" role="status" aria-live="polite" hidden>Nenhum item encontrado no cardápio. Tente outra palavra, como bacon, frango ou cheddar.</p>
     <div class="menu-note">Valores sujeitos a alteração sem aviso prévio. Confirme os preços atualizados na hora do pedido.</div>
+    <button class="cta-ghost print-btn" id="printMenu" type="button">Imprimir ou baixar o cardápio em PDF</button>
   </div>
 </section>
 
@@ -889,6 +914,8 @@
     });
     panels.forEach(panel => panel.classList.toggle('active', panel.dataset.panel === btn.dataset.tab));
     if (moveFocus) btn.focus();
+    const bar = btn.parentElement;
+    if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: btn.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2, behavior: 'smooth' });
     filterActiveMenu();
   }
   tabs.forEach(btn => {
@@ -968,6 +995,10 @@
     title.textContent = day === 0 ? 'Fechado hoje' : 'Fechado no momento';
     detail.textContent = day === 0 || (day === 6 && minutes > 23 * 60 + 40) ? 'Abrimos segunda-feira às 16h.' : minutes < 16 * 60 ? 'Abrimos hoje às 16h.' : 'Abrimos amanhã às 16h.';
   }
+  const siteHeader = document.querySelector('header');
+  const setHeaderHeight = () => document.documentElement.style.setProperty('--header-h', siteHeader.offsetHeight + 'px');
+  setHeaderHeight();
+  window.addEventListener('resize', setHeaderHeight);
   const printBtn = document.getElementById('printMenu');
   if (printBtn) printBtn.addEventListener('click', () => window.print());
   window.addEventListener('beforeprint', () => {
